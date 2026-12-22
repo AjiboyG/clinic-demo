@@ -3,7 +3,10 @@ import type { PointerEvent as ReactPointerEvent } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import { EASE, MICRO, NARRATIVE, TRANSITION } from "../motion";
 import { SLOTS, heldLabel, type Slot } from "../data";
+import { asset } from "../assets";
 import { CheckIcon } from "./icons";
+
+const HERO_PORTRAIT = asset("images/hero-smile.webp");
 
 type HeroProps = {
   heldSlot: Slot | null;
@@ -45,14 +48,25 @@ export function Hero({ heldSlot, onHold }: HeroProps) {
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
-      <div className="hero-disc-wrap" aria-hidden="true">
+      <div className="hero-disc-wrap">
         <motion.div
           className="hero-disc"
           data-reveal
           initial={{ opacity: 0, scale: 0.86 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: NARRATIVE, delay: 0.08, ease: EASE }}
-        />
+        >
+          <img
+            className="hero-disc-photo"
+            src={HERO_PORTRAIT}
+            width={900}
+            height={900}
+            alt="A smiling woman with curly hair"
+            decoding="async"
+            loading="eager"
+            fetchPriority="high"
+          />
+        </motion.div>
       </div>
 
       <div className="container hero-grid">
@@ -125,6 +139,24 @@ export function Hero({ heldSlot, onHold }: HeroProps) {
             Open Monday to Saturday. Emergencies seen the same day when we can.
           </motion.p>
         </div>
+
+        <div className="hero-side">
+          <motion.div
+            className="hero-portrait"
+            data-reveal
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: NARRATIVE, delay: 0.24, ease: EASE }}
+          >
+            <img
+              src={HERO_PORTRAIT}
+              width={900}
+              height={900}
+              alt="A smiling woman with curly hair"
+              decoding="async"
+              loading="eager"
+            />
+          </motion.div>
 
         <motion.aside
           className="slot-card"
@@ -219,6 +251,7 @@ export function Hero({ heldSlot, onHold }: HeroProps) {
             </AnimatePresence>
           </div>
         </motion.aside>
+        </div>
       </div>
     </section>
   );

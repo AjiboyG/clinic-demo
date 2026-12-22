@@ -21,6 +21,14 @@ npm run build     # typecheck, client build to docs/, prerender to static HTML
 npm run preview   # preview the production build
 ```
 
+## Photography
+
+All photos are free Unsplash images, converted to WebP and stored in `public/images/`.
+
+- `clinic-room.webp`: Harold Hisona, https://unsplash.com/photos/Bg81yWKZlMg
+- `treatment-room.webp`: Katarzyna Zygnerska, https://unsplash.com/photos/44jaETSVX2I
+- `hero-smile.webp` and `smile-avatar.webp`: Ryan H, https://unsplash.com/photos/2T9v9nxMgHw
+
 ## Deploy
 
 The production build is written to `docs/` with base `/clinic-demo/`.

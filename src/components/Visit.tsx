@@ -1,3 +1,4 @@
+import { asset } from "../assets";
 import { Reveal } from "./Reveal";
 
 const STEPS = [
@@ -32,14 +33,29 @@ export function Visit() {
           </p>
         </Reveal>
 
-        <div className="steps">
-          {STEPS.map((step, index) => (
-            <Reveal key={step.number} className="step" delay={index * 0.08}>
-              <span className="step-num">{step.number}</span>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </Reveal>
-          ))}
+        <div className="visit-grid">
+          <div className="steps">
+            {STEPS.map((step, index) => (
+              <Reveal key={step.number} className="step" delay={index * 0.08}>
+                <span className="step-num">{step.number}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal className="visit-figure" delay={0.12}>
+            <figure className="photo photo--visit">
+              <img
+                src={asset("images/treatment-room.webp")}
+                width={1200}
+                height={1800}
+                alt="A clean, bright dental treatment room."
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </Reveal>
         </div>
       </div>
     </section>

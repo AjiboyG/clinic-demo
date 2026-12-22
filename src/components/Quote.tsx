@@ -1,3 +1,4 @@
+import { asset } from "../assets";
 import { Reveal } from "./Reveal";
 
 export function Quote() {
@@ -12,10 +13,23 @@ export function Quote() {
               family comes here now.”
             </p>
             <footer>
-              <span className="quote-name">Sarah M. Patient since 2021</span>
-              <span className="quote-note">
-                Example quote for a sample clinic.
-              </span>
+              <div className="quote-person">
+                <img
+                  className="quote-avatar"
+                  src={asset("images/smile-avatar.webp")}
+                  width={168}
+                  height={168}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="quote-person-text">
+                  <span className="quote-name">Sarah M. Patient since 2021</span>
+                  <span className="quote-note">
+                    Example testimonial for this sample site.
+                  </span>
+                </span>
+              </div>
             </footer>
           </blockquote>
         </Reveal>

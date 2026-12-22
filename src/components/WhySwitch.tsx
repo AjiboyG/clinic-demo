@@ -1,3 +1,4 @@
+import { asset } from "../assets";
 import { Reveal } from "./Reveal";
 
 const ROWS = [
@@ -19,11 +20,24 @@ export function WhySwitch() {
   return (
     <section className="section why" aria-labelledby="why-title">
       <div className="container why-grid">
-        <Reveal>
+        <Reveal className="why-intro">
           <p className="label">Why people switch</p>
           <h2 className="display-l" id="why-title">
             Going private should feel simpler than going NHS.
           </h2>
+        </Reveal>
+
+        <Reveal className="why-figure" delay={0.08}>
+          <figure className="photo photo--why">
+            <img
+              src={asset("images/clinic-room.webp")}
+              width={1600}
+              height={1200}
+              alt="A dentist talking with a patient in a bright treatment room."
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
         </Reveal>
 
         <div className="why-rows">
