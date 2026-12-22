@@ -1,0 +1,5 @@
+node_modules
+.ssr
+*.local
+.DS_Store
+screenshots
