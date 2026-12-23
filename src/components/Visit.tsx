@@ -21,11 +21,11 @@ const STEPS = [
 
 export function Visit() {
   return (
-    <section className="section visit" id="visit" aria-labelledby="visit-title">
+    <section className="visit" id="visit" aria-labelledby="visit-title">
       <div className="container">
         <Reveal className="section-head">
           <p className="label">Your visit</p>
-          <h2 className="display-l" id="visit-title">
+          <h2 className="h2" id="visit-title">
             Simple from the first phone call.
           </h2>
           <p className="section-intro">
@@ -38,8 +38,10 @@ export function Visit() {
             {STEPS.map((step, index) => (
               <Reveal key={step.number} className="step" delay={index * 0.08}>
                 <span className="step-num">{step.number}</span>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
+                <div className="step-body">
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </div>
               </Reveal>
             ))}
           </div>

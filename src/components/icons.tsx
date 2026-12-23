@@ -8,7 +8,7 @@ export function Monogram({ className = "brand-mark" }: { className?: string }) {
       aria-hidden="true"
       focusable="false"
     >
-      <rect width="44" height="44" rx="12" fill="#1D4FFF" />
+      <rect width="44" height="44" rx="12" fill="#2A80A4" />
       <path
         d="M13 31V13l18 18V13"
         fill="none"

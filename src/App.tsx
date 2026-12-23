@@ -3,16 +3,16 @@ import { MotionConfig } from "motion/react";
 import { EASE, NARRATIVE } from "./motion";
 import { holdMessage, type Slot } from "./data";
 import { SampleBar } from "./components/SampleBar";
-import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
-import { Ticker } from "./components/Ticker";
 import { WhySwitch } from "./components/WhySwitch";
+import { Band } from "./components/Band";
 import { Treatments } from "./components/Treatments";
 import { Prices } from "./components/Prices";
 import { Visit } from "./components/Visit";
 import { Quote } from "./components/Quote";
 import { Booking } from "./components/Booking";
 import { Footer } from "./components/Footer";
+import { MobileBar } from "./components/MobileBar";
 
 export default function App() {
   const [heldSlot, setHeldSlot] = useState<Slot | null>(null);
@@ -34,11 +34,10 @@ export default function App() {
         Skip to content
       </a>
       <SampleBar />
-      <Header />
       <main id="main" tabIndex={-1}>
         <Hero heldSlot={heldSlot} onHold={handleHold} />
-        <Ticker />
         <WhySwitch />
+        <Band />
         <Treatments />
         <Prices />
         <Visit />
@@ -50,6 +49,7 @@ export default function App() {
         />
       </main>
       <Footer />
+      <MobileBar heldSlot={heldSlot} />
     </MotionConfig>
   );
 }

@@ -18,11 +18,11 @@ const ROWS = [
 
 export function WhySwitch() {
   return (
-    <section className="section why" aria-labelledby="why-title">
+    <section className="why" id="why" aria-labelledby="why-title">
       <div className="container why-grid">
         <Reveal className="why-intro">
           <p className="label">Why people switch</p>
-          <h2 className="display-l" id="why-title">
+          <h2 className="h2" id="why-title">
             Going private should feel simpler than going NHS.
           </h2>
         </Reveal>

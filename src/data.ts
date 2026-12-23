@@ -10,7 +10,11 @@ export type Treatment = {
   name: string;
   description: string;
   price: string;
+  amount: string;
   duration: string;
+  includes: string[];
+  image: string;
+  imageAlt: string;
 };
 
 export const SLOTS: Slot[] = [
@@ -32,7 +36,15 @@ export const TREATMENTS: Treatment[] = [
     description:
       "A full examination, a scale and polish, and plain advice on what you need now and what can wait. New patients get a written plan before any treatment starts.",
     price: "from £45",
+    amount: "£45",
     duration: "Usually 30 to 45 minutes",
+    includes: [
+      "A full examination of your teeth and gums",
+      "Scale and polish with the hygienist",
+      "A written plan with costs before anything starts",
+    ],
+    image: "images/t-checkups.webp",
+    imageAlt: "A bright dental treatment room with a teal dental chair beside a window.",
   },
   {
     id: "whitening",
@@ -40,7 +52,15 @@ export const TREATMENTS: Treatment[] = [
     description:
       "Professional whitening done safely in the clinic, with custom trays for top-ups at home. We match the shade to your teeth, not to a chart.",
     price: "from £310",
+    amount: "£310",
     duration: "Usually 60 to 90 minutes",
+    includes: [
+      "A shade check and photos before you start",
+      "A whitening session in the clinic",
+      "Custom trays for top-ups at home",
+    ],
+    image: "images/t-whitening.webp",
+    imageAlt: "A close-up of a natural smile with white teeth.",
   },
   {
     id: "fillings",
@@ -48,7 +68,15 @@ export const TREATMENTS: Treatment[] = [
     description:
       "Tooth-coloured fillings and strong ceramic crowns, matched to the shade of your own teeth. We repair what is there and leave the rest alone.",
     price: "from £140",
+    amount: "£140",
     duration: "Usually 30 to 60 minutes",
+    includes: [
+      "A tooth-coloured filling, shaped to your bite",
+      "A ceramic crown matched to your own teeth",
+      "A shade check before the crown is fitted",
+    ],
+    image: "images/t-crowns.webp",
+    imageAlt: "A dentist points to a crown on a model of teeth with a dental probe.",
   },
   {
     id: "aligners",
@@ -56,7 +84,15 @@ export const TREATMENTS: Treatment[] = [
     description:
       "Straighten your teeth without metal braces. A digital scan shows the result before you start, and we check your progress at each stage.",
     price: "from £1,950",
+    amount: "£1,950",
     duration: "Usually 6 to 12 months",
+    includes: [
+      "A digital scan and a 3D preview of the result",
+      "Your full set of clear aligners",
+      "A progress check at each stage",
+    ],
+    image: "images/t-aligners.webp",
+    imageAlt: "A woman fits a clear aligner over her upper teeth.",
   },
   {
     id: "implants",
@@ -64,7 +100,15 @@ export const TREATMENTS: Treatment[] = [
     description:
       "A missing tooth, replaced. Planned in 3D and placed by a dentist who does this every week, with the crown included in the plan.",
     price: "from £2,290",
+    amount: "£2,290",
     duration: "Usually 3 to 6 months, start to finish",
+    includes: [
+      "A 3D scan and a written implant plan",
+      "The implant, placed by an experienced dentist",
+      "The crown, included in the plan",
+    ],
+    image: "images/t-implants.webp",
+    imageAlt: "A gloved hand holds a dental implant with its crown.",
   },
   {
     id: "emergency",
@@ -72,7 +116,15 @@ export const TREATMENTS: Treatment[] = [
     description:
       "Toothache, a chipped tooth or a lost crown. Call us first and we will fit you in the same day when we can.",
     price: "from £85",
+    amount: "£85",
     duration: "Usually 20 to 40 minutes",
+    includes: [
+      "An assessment on the same day when we can",
+      "Pain relief and a temporary repair",
+      "A clear plan for the next step",
+    ],
+    image: "images/t-emergency.webp",
+    imageAlt: "A dentist treats a patient under a bright examination lamp.",
   },
 ];
 
@@ -104,16 +156,9 @@ export const PRICES = [
   { name: "Dental implant including crown", price: "from £2,290" },
 ];
 
-export const TICKER_ITEMS = [
-  "Same-week appointments",
-  "Clear prices before treatment",
-  "Open Saturdays",
-  "Emergencies seen the same day",
-];
-
 export const NAV_ITEMS = [
   { href: "#treatments", label: "Treatments" },
   { href: "#prices", label: "Prices" },
   { href: "#visit", label: "Your visit" },
-  { href: "#book", label: "Book" },
+  { href: "#book", label: "Book an appointment" },
 ];

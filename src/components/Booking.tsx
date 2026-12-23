@@ -87,11 +87,11 @@ export function Booking({ heldSlot, message, onMessageChange }: BookingProps) {
   };
 
   return (
-    <section className="section booking" id="book" aria-labelledby="book-title">
+    <section className="booking" id="book" aria-labelledby="book-title">
       <div className="container booking-grid">
         <Reveal className="booking-copy">
           <p className="label">Book</p>
-          <h2 className="display-l" id="book-title">
+          <h2 className="h2" id="book-title">
             Find your appointment.
           </h2>
           <p className="section-intro">
@@ -285,7 +285,7 @@ export function Booking({ heldSlot, message, onMessageChange }: BookingProps) {
                   />
                 </div>
 
-                <button type="submit" className="btn btn-primary btn-submit">
+                <button type="submit" className="btn btn-dark btn-submit">
                   Request my appointment
                 </button>
                 <p className="form-fine">

@@ -1,19 +1,16 @@
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
-import { EASE, MICRO, NARRATIVE, TRANSITION } from "../motion";
+import { EASE, MICRO, TRANSITION } from "../motion";
 import { SLOTS, heldLabel, type Slot } from "../data";
 import { asset } from "../assets";
+import { Header } from "./Header";
 import { CheckIcon } from "./icons";
-
-const HERO_PORTRAIT = asset("images/hero-smile.webp");
 
 type HeroProps = {
   heldSlot: Slot | null;
   onHold: (slot: Slot) => void;
 };
-
-const HERO_LINES = ["Dental care", "without", "the wait."];
 
 export function Hero({ heldSlot, onHold }: HeroProps) {
   const rawX = useMotionValue(0);
@@ -24,7 +21,7 @@ export function Hero({ heldSlot, onHold }: HeroProps) {
 
   useEffect(() => {
     const query = window.matchMedia(
-      "(hover: hover) and (pointer: fine) and (min-width: 980px) and (prefers-reduced-motion: no-preference)",
+      "(hover: hover) and (pointer: fine) and (min-width: 901px) and (prefers-reduced-motion: no-preference)",
     );
     const update = () => setTiltOn(query.matches);
     update();
@@ -48,209 +45,139 @@ export function Hero({ heldSlot, onHold }: HeroProps) {
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
-      <div className="hero-disc-wrap">
-        <motion.div
-          className="hero-disc"
-          data-reveal
-          initial={{ opacity: 0, scale: 0.86 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: NARRATIVE, delay: 0.08, ease: EASE }}
-        >
-          <img
-            className="hero-disc-photo"
-            src={HERO_PORTRAIT}
-            width={900}
-            height={900}
-            alt="A smiling woman with curly hair"
-            decoding="async"
-            loading="eager"
-            fetchPriority="high"
-          />
-        </motion.div>
+      <Header />
+
+      <div className="hero-media">
+        <img
+          className="hero-img"
+          src={asset("images/hero-clinic.webp")}
+          width={2200}
+          height={1467}
+          alt="A smiling patient with a dentist and a dental nurse in a bright treatment room."
+          decoding="async"
+          loading="eager"
+          fetchPriority="high"
+        />
       </div>
+      <div className="hero-shade" aria-hidden="true" />
 
-      <div className="container hero-grid">
+      <div className="container hero-inner">
         <div className="hero-copy">
-          <motion.p
-            className="hero-place"
-            data-reveal
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: NARRATIVE, delay: 0.04, ease: EASE }}
-          >
-            <span className="hero-dot" aria-hidden="true" />
-            Northgate Dental, Altrincham
-          </motion.p>
-
+          <p className="hero-eyebrow">Northgate Dental, Altrincham</p>
           <h1 className="hero-title" id="hero-title">
-            {HERO_LINES.map((line, index) => (
-              <Fragment key={line}>
-                <span className="hero-line">
-                  <motion.span
-                    data-reveal
-                    initial={{ y: "115%" }}
-                    animate={{ y: "0%" }}
-                    transition={{
-                      duration: NARRATIVE,
-                      delay: 0.1 + index * 0.075,
-                      ease: EASE,
-                    }}
-                  >
-                    {line}
-                  </motion.span>
-                </span>{" "}
-              </Fragment>
-            ))}
+            Dental care without the wait.
           </h1>
-
-          <motion.p
-            className="hero-lead"
-            data-reveal
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: NARRATIVE, delay: 0.36, ease: EASE }}
-          >
+          <p className="hero-lead">
             Same-week appointments. Prices you see before you sit down. A dentist
             who explains every step.
-          </motion.p>
-
-          <motion.div
-            className="hero-actions"
-            data-reveal
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: NARRATIVE, delay: 0.44, ease: EASE }}
-          >
-            <a className="btn btn-primary" href="#book">
+          </p>
+          <div className="hero-actions">
+            <a className="btn btn-solid" href="#book">
               Book an appointment
             </a>
-            <a className="btn btn-outline" href="tel:+441615550128">
+            <a className="btn btn-line" href="tel:+441615550128">
               Call 0161 555 0128
             </a>
-          </motion.div>
-
-          <motion.p
-            className="hero-note"
-            data-reveal
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: NARRATIVE, delay: 0.52, ease: EASE }}
-          >
+          </div>
+          <p className="hero-note">
             Open Monday to Saturday. Emergencies seen the same day when we can.
-          </motion.p>
+          </p>
+          <a className="hero-scroll" href="#why" aria-label="Scroll to why people switch">
+            <span>Scroll</span>
+            <span className="hero-scroll-line" aria-hidden="true" />
+          </a>
         </div>
 
-        <div className="hero-side">
-          <motion.div
-            className="hero-portrait"
-            data-reveal
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: NARRATIVE, delay: 0.24, ease: EASE }}
+        <div className="slot-wrap">
+          <motion.aside
+            className="slot-card"
+            aria-label="Next available appointments"
+            style={{ rotateX, rotateY, transformPerspective: 1000 }}
+            onPointerMove={handleMove}
+            onPointerLeave={handleLeave}
           >
-            <img
-              src={HERO_PORTRAIT}
-              width={900}
-              height={900}
-              alt="A smiling woman with curly hair"
-              decoding="async"
-              loading="eager"
-            />
-          </motion.div>
+            <div className="slot-card-head">
+              <h2>Next available</h2>
+              <p>Pick a time and we will hold it for you.</p>
+            </div>
 
-        <motion.aside
-          className="slot-card"
-          aria-label="Next available appointments"
-          data-reveal
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: NARRATIVE, delay: 0.46, ease: EASE }}
-          style={{ rotateX, rotateY, transformPerspective: 1000 }}
-          onPointerMove={handleMove}
-          onPointerLeave={handleLeave}
-        >
-          <div className="slot-card-head">
-            <h2>Next available</h2>
-            <p>Pick a time and we will hold it for you.</p>
-          </div>
-
-          <ul className="slot-list">
-            {SLOTS.map((slot) => {
-              const picked = heldSlot?.id === slot.id;
-              return (
-                <li className={`slot${picked ? " is-picked" : ""}`} key={slot.id}>
-                  {picked && (
-                    <motion.span
-                      className="slot-picked-bg"
-                      layoutId="held-slot"
-                      transition={{ duration: TRANSITION, ease: EASE }}
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span className="slot-when">
-                    <span className="slot-date">{slot.date}</span>
-                    <span className="slot-time">{slot.time}</span>
-                  </span>
-                  <button
-                    type="button"
-                    className={`slot-btn${picked ? " is-picked" : ""}`}
-                    aria-pressed={picked}
-                    aria-label={
-                      picked
-                        ? `${slot.date} at ${slot.time}, held. Press to release.`
-                        : `Hold ${slot.date} at ${slot.time}`
-                    }
-                    onClick={() => onHold(slot)}
-                  >
+            <ul className="slot-list">
+              {SLOTS.map((slot) => {
+                const picked = heldSlot?.id === slot.id;
+                return (
+                  <li className={`slot${picked ? " is-picked" : ""}`} key={slot.id}>
                     {picked && (
                       <motion.span
-                        className="slot-tick"
-                        initial={{ scale: 0.5, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{ duration: MICRO, ease: EASE }}
+                        className="slot-picked-bg"
+                        layoutId="held-slot"
+                        transition={{ duration: TRANSITION, ease: EASE }}
                         aria-hidden="true"
-                      >
-                        <CheckIcon />
-                      </motion.span>
+                      />
                     )}
-                    {picked ? "Held" : "Hold"}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+                    <span className="slot-when">
+                      <span className="slot-date">{slot.date}</span>
+                      <span className="slot-time">{slot.time}</span>
+                    </span>
+                    <button
+                      type="button"
+                      className={`slot-btn${picked ? " is-picked" : ""}`}
+                      aria-pressed={picked}
+                      aria-label={
+                        picked
+                          ? `${slot.date} at ${slot.time}, held. Press to release.`
+                          : `Hold ${slot.date} at ${slot.time}`
+                      }
+                      onClick={() => onHold(slot)}
+                    >
+                      {picked && (
+                        <motion.span
+                          className="slot-tick"
+                          initial={{ scale: 0.5, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          transition={{ duration: MICRO, ease: EASE }}
+                          aria-hidden="true"
+                        >
+                          <CheckIcon />
+                        </motion.span>
+                      )}
+                      {picked ? "Held" : "Hold"}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
 
-          <div className="slot-foot">
-            <AnimatePresence mode="wait" initial={false}>
-              {heldSlot ? (
-                <motion.div
-                  key={heldSlot.id}
-                  className="slot-foot-inner"
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: MICRO, ease: EASE }}
-                >
-                  <span className="slot-held">Held: {heldLabel(heldSlot)}</span>
-                  <a className="slot-finish" href="#book">
-                    Finish booking
-                  </a>
-                </motion.div>
-              ) : (
-                <motion.p
-                  key="empty"
-                  className="slot-empty"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: MICRO, ease: EASE }}
-                >
-                  Hold a time and it will be added to your request.
-                </motion.p>
-              )}
-            </AnimatePresence>
-          </div>
-        </motion.aside>
+            <div className="slot-foot">
+              <AnimatePresence mode="wait" initial={false}>
+                {heldSlot ? (
+                  <motion.div
+                    key={heldSlot.id}
+                    className="slot-foot-inner"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: MICRO, ease: EASE }}
+                  >
+                    <span className="slot-held">Held: {heldLabel(heldSlot)}</span>
+                    <a className="slot-finish" href="#book">
+                      Finish booking
+                    </a>
+                  </motion.div>
+                ) : (
+                  <motion.p
+                    key="empty"
+                    className="slot-empty"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: MICRO, ease: EASE }}
+                  >
+                    Hold a time and it will be added to your request.
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </div>
+          </motion.aside>
         </div>
       </div>
     </section>

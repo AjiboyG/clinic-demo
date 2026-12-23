@@ -8,20 +8,27 @@
       name="description"
       content="Sample website for Northgate Dental, Altrincham. Same-week appointments, clear prices, open Saturdays. Built by Riel Labs."
     />
-    <meta name="theme-color" content="#071923" />
+    <meta name="theme-color" content="#021925" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="%BASE_URL%images/hero-clinic.webp"
+      fetchpriority="high"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap"
       rel="stylesheet"
     />
     <noscript>
       <style>
         [data-reveal] { opacity: 1 !important; transform: none !important; }
-        .ticker-track { animation: none !important; }
-        .treatment-stack { display: block !important; }
-        .treatment-panel { opacity: 1 !important; grid-area: auto !important; }
+        .hero-img, .hero-copy > *, .slot-wrap, .hero-scroll-line::after { animation: none !important; opacity: 1 !important; }
+        .hero-img { transform: none !important; }
+        .hero-scroll-line::after { transform: scaleY(1) !important; }
       </style>
     </noscript>
   </head>
